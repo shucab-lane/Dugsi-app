@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dugsi — Student</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <app-nav page="students"></app-nav>
+
+  <div class="page-wrapper">
+
+    <!-- Back link -->
+    <a href="students.html" style="display:inline-flex; align-items:center; gap:.3rem; color:var(--gray-600); font-size:.88rem; text-decoration:none; margin-bottom:1.5rem;">
+      ← All students
+    </a>
+
+    <div id="page-content">
+      <div class="loading-wrapper"><div class="spinner"></div></div>
+    </div>
+
+  </div>
+
+  <!-- Edit Info Modal -->
+  <div id="edit-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal">
+      <h2>Edit student info</h2>
+      <div id="edit-message" class="message"></div>
+      <form id="edit-form">
+        <div class="form-group">
+          <label for="e-parent">Parent name</label>
+          <input type="text" id="e-parent" />
+        </div>
+        <div class="form-group">
+          <label for="e-contact">Contact number</label>
+          <input type="tel" id="e-contact" />
+        </div>
+        <div class="form-group">
+          <label for="e-emergency">Emergency number</label>
+          <input type="tel" id="e-emergency" />
+        </div>
+        <div class="form-group">
+          <label for="e-allergies">Allergies / medical notes</label>
+          <textarea id="e-allergies"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="e-rate">Monthly rate ($)</label>
+          <input type="number" id="e-rate" min="0" step="0.01" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="edit-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quran Position Modal -->
+  <div id="quran-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal">
+      <h2>Update Quran position</h2>
+      <div id="quran-message" class="message"></div>
+      <form id="quran-form">
+        <div class="form-group">
+          <label for="q-surah">Surah number (1–114)</label>
+          <input type="number" id="q-surah" min="1" max="114" required />
+        </div>
+        <div class="form-group">
+          <label for="q-ayah">Ayah number</label>
+          <input type="number" id="q-ayah" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="q-direction">Direction</label>
+          <select id="q-direction">
+            <option value="fatiha_down">Fatiha down (1 → 114)</option>
+            <option value="nas_up">Nas up (114 → 1)</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="quran-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save position</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Mistake Modal -->
+  <div id="mistake-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal">
+      <h2>Log mistake</h2>
+      <div id="mistake-message" class="message"></div>
+      <form id="mistake-form">
+        <div class="form-group">
+          <label for="m-surah">Surah number</label>
+          <input type="number" id="m-surah" min="1" max="114" required />
+        </div>
+        <div class="form-group">
+          <label for="m-ayah">Ayah number</label>
+          <input type="number" id="m-ayah" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="m-note">Note (what went wrong)</label>
+          <textarea id="m-note" placeholder="e.g. forgot word, mispronounced ض" required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="mistake-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Log mistake</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/components/app-nav.js"></script>
+  <script type="module" src="js/components/progress-bar.js"></script>
+  <script type="module" src="js/pages/student.js"></script>
+</body>
+</html>

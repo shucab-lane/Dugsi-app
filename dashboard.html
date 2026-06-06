@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dugsi — Dashboard</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <app-nav page="dashboard"></app-nav>
+
+  <div class="page-wrapper">
+    <div class="page-header">
+      <div>
+        <h1 id="greeting">Dashboard</h1>
+        <p id="subheading" style="color:var(--gray-600); margin-top:.25rem;"></p>
+      </div>
+      <a href="students.html" class="btn btn-primary">+ Add student</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-grid" id="stats">
+      <div class="stat-card"><div class="spinner"></div></div>
+      <div class="stat-card"><div class="spinner"></div></div>
+      <div class="stat-card"><div class="spinner"></div></div>
+    </div>
+
+    <!-- Student list -->
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+      <p class="section-title">Your students</p>
+      <a href="students.html" style="font-size:.85rem; color:var(--green); font-weight:500; text-decoration:none;">
+        View all →
+      </a>
+    </div>
+
+    <div id="student-list">
+      <div class="loading-wrapper"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/components/app-nav.js"></script>
+  <script type="module" src="js/pages/dashboard.js"></script>
+</body>
+</html>
